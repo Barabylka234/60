@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Clicker Game v1.0</title>
+    <style>
+        
+        body {
+            background-color: #121212; 
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .score-container {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        #money {
+            color: #4CAF50; 
+            font-weight: bold;
+        }
+
+        .click-button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background-color: #6200ee;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+
+        .click-button:active {
+            transform: scale(0.95); 
+            background-color: #3700b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="score-container">
+        Деньги: <span id="money">0</span>
+    </div>
+
+    <button id="btn-add" class="click-button">Добавить 1 очко</button>
+
+    <script>
+       
+        const moneyDisplay = document.getElementById('money');
+        const btnAdd = document.getElementById('btn-add');
+
+       
+        let currentMoney = 0;
+
+       
+        function updateDisplay() {
+            moneyDisplay.textContent = currentMoney;
+        }
+
+        
+        btnAdd.addEventListener('click', () => {
+            currentMoney += 1; 
+            updateDisplay();
+        });
+    </script>
+
+</body>
+</html>
